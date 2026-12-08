@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Expanding our candy brand - Data Science Case Study</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --ink: #191919; --muted: #666666; --line: #dcdcdc; --soft: #f4f5f7; --blue: #257de0; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 14px/1.45 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+
+  .page { position: relative; width: 1280px; height: 720px; padding: 34px 56px 0; overflow: hidden; break-after: page; background: #fff; }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .kicker::before { content: ""; display: inline-block; width: 22px; height: 3px; margin-right: 10px; vertical-align: middle; background: var(--blue); }
+  h1 { margin: 6px 0 0; font-size: 28px; line-height: 1.22; font-weight: 600; letter-spacing: -0.01em; }
+  h2 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+  p { margin: 0; }
+  b { font-weight: 600; }
+  ul, ol { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 7px; }
+  li:last-child { margin-bottom: 0; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; }
+  figcaption, .small { font-size: 12px; line-height: 1.4; color: var(--muted); }
+  footer { position: absolute; left: 56px; right: 56px; bottom: 16px; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+
+  .grid { display: grid; gap: 28px; margin-top: 16px; }
+  .box { padding: 12px 16px; border-radius: 8px; background: var(--soft); }
+  .box p, .box li { font-size: 13px; line-height: 1.42; }
+  .note { margin-top: 14px; font-size: 13px; }
+
+  /* page 1 */
+  .tiles { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .number { font-size: 30px; line-height: 1.2; font-weight: 600; margin-bottom: 4px; }
+  .summary { grid-template-columns: 1fr 520px; align-items: start; }
+  .summary ol { font-size: 15.5px; }
+  .summary li { margin-bottom: 9px; }
+
+  /* page 2 */
+  .steps { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+  .steps .box { border-top: 3px solid var(--blue); border-radius: 0 0 8px 8px; }
+  .three { grid-template-columns: repeat(3, 1fr); }
+  .three li { font-size: 13.5px; }
+
+  /* pages 3 to 5 */
+  .drivers { grid-template-columns: 660px 1fr; }
+  .drivers li { font-size: 14.5px; }
+  .drivers .box { margin-top: 14px; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .four { grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 14px; }
+  .four h2, .boxes h2 { font-size: 13.5px; margin-bottom: 4px; }
+  .versus { grid-template-columns: 580px 1fr; }
+  .boxes { grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 12px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { padding: 0 8px 5px 0; text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); }
+  td { padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td:first-child { white-space: nowrap; }
+  td.value, th.value { text-align: right; white-space: nowrap; }
+  tr.pick td { font-weight: 600; }
+  .versus ul { margin-top: 12px; font-size: 13.5px; }
+
+  @media screen {
+    body { background: #e8e8e8; }
+    .page { margin: 24px auto; box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15); }
+  }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div class="kicker">Management summary</div>
+  <h1>Chocolate drives candy popularity: launch a chocolate bar with a cookie/wafer core</h1>
+
+  <div class="grid tiles">
+    <div class="box">
+      <div class="number">+21 points</div>
+      <p>Chocolate is the main driver of popularity. All else equal it lifts a candy's win rate by 21 percentage points (95% interval +13 to +31).</p>
+    </div>
+    <div class="box">
+      <div class="number">65% win rate</div>
+      <p>expected for the recommended chocolate cookie/wafer bar, against 50% for the average candy. The 3 real products with exactly these attributes average 69%.</p>
+    </div>
+    <div class="box">
+      <div class="number">18 of 20</div>
+      <p>of the most popular candies contain chocolate. The best candy without chocolate, Starburst, comes in at rank 13 of 83.</p>
+    </div>
+  </div>
+
+  <div class="grid summary">
+    <div>
+      <h2>Recommendation</h2>
+      <ol>
+        <li><b>Make it chocolate.</b> No other attribute moves customer sentiment as much or as reliably.</li>
+        <li><b>Give it a cookie/wafer core.</b> It adds a likely but less certain 9 points, the estimate holds in every robustness check, and bars of this type (Kit Kat, Twix) are among the best-liked candies.</li>
+        <li><b>Test a peanut-butter variant.</b> Peanut adds 11 points on paper, but the effect leans on a single brand (Reese's).</li>
+        <li><b>Price it as a value product.</b> Pricier candies are not better liked once ingredients are accounted for, and branded cookie/wafer bars are the most expensive group.</li>
+      </ol>
+      <p class="small" style="margin-top: 10px">Free choices: bar or multi-piece pack, caramel, nougat (no measurable effect). Hard candy tends to score lower.</p>
+      <p class="small" style="margin-top: 6px"><b>Cookie-based or gummies?</b> The data backs the cookie-based idea, as long as the cookie comes with chocolate. Fruity multi-piece candy, the type gummies belong to, is expected at 45%.</p>
+    </div>
+    <figure>
+      <img src="../outputs/figures/concepts.png" alt="Expected win rate of four product concepts">
+      <figcaption>Win rate: share of head-to-head match-ups a candy wins against a random other candy. Estimates from a linear model on 83 candies.</figcaption>
+    </figure>
+  </div>
+
+  <div class="box note"><b>What this rests on.</b> A 2017 online poll by FiveThirtyEight, a US news site: about 269,000 head-to-head votes, 83 candies sold in the US. It is a preference poll, there is no sales data behind it. Before launch: test two or three prototypes with our own shoppers, and check margin and overlap with the current range.</div>
+
+  <footer><span>Data Science Case Study: Expanding our candy brand - Donát Hordós</span><span>Data: FiveThirtyEight, candy-power-ranking (CC BY 4.0) - 1 / 5</span></footer>
+</section>
+
+<section class="page">
+  <div class="kicker">Methodology and assumptions</div>
+  <h1>Approach: isolate what each attribute adds to popularity, then check that the answer holds</h1>
+
+  <div class="grid steps">
+    <div class="box"><h2>1. Question</h2><p>Which product characteristics drive customer sentiment, and which new store-brand candy follows from that?</p></div>
+    <div class="box"><h2>2. Data</h2><p>FiveThirtyEight candy ranking: 85 entries, 83 candies once two coins are removed. Sentiment is the win rate in about 269,000 random head-to-head match-ups. Nine yes/no attributes plus sugar and price percentiles.</p></div>
+    <div class="box"><h2>3. Model</h2><p>Linear regression of win rate on all 11 attributes. A coefficient reads as percentage points of win rate, with the other attributes held equal.</p></div>
+    <div class="box"><h2>4. Validation</h2><p>10,000 bootstrap resamples give the intervals. Repeated 10-fold cross-validation compares simpler and more flexible models. Six robustness checks.</p></div>
+    <div class="box"><h2>5. Recommendation</h2><p>The reliable drivers are combined into product ideas. Each idea is scored as an attribute profile and cross-checked against real products with the same attributes.</p></div>
+  </div>
+
+  <div class="grid three">
+    <div>
+      <h2>Why a plain linear model</h2>
+      <ul>
+        <li>The task is about explaining popularity, and coefficients are effects that can be read directly.</li>
+        <li>Raw averages mislead because attributes overlap (nearly all bars are chocolate). Regression separates them.</li>
+        <li>83 candies cannot support a flexible model. Ridge regression and pairwise interactions predict unseen candies no better (R² 0.31 and 0.30 against 0.34).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Assumptions</h2>
+      <ul>
+        <li>The win rate in the poll is a fair proxy for customer sentiment.</li>
+        <li>Attribute effects add up. Interactions were tested and did not help.</li>
+        <li>A product idea is described only by the attributes in the data. A gummy, for example, enters as a fruity multi-piece candy.</li>
+        <li>Product ideas are scored at median sugar and price.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Limits of the data</h2>
+      <ul>
+        <li>US online poll from 2017 on branded products. Tastes in our markets may differ.</li>
+        <li>Stated preference, not purchases. No volumes, costs or margins.</li>
+        <li>Brand strength is not measured. Variants of known brands score about 10 points below their originals, so an unknown store brand may start lower.</li>
+        <li>Small groups (7 cookie/wafer, 14 peanut products) mean wide intervals. The intervals cover sampling uncertainty only.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box note"><b>Implementation.</b> Python, in five Jupyter notebooks. Least squares, ridge, cross-validation and bootstrap are written with numpy and scipy only, and the regression function is checked against scipy's own linregress. pandas handles the data, matplotlib the charts. Every number and chart in this deck is rebuilt by running the notebooks in order, with a fixed random seed and pinned package versions.</div>
+
+  <footer><span>Data Science Case Study: Expanding our candy brand - Donát Hordós</span><span>Data: FiveThirtyEight, candy-power-ranking (CC BY 4.0) - 2 / 5</span></footer>
+</section>
+
+<section class="page">
+  <div class="kicker">Results 1 of 3: What drives popularity</div>
+  <h1>Chocolate is the main driver, fruity and peanut help half as much, format barely matters</h1>
+
+  <div class="grid drivers">
+    <figure>
+      <img src="../outputs/figures/effects.png" alt="Effect of each attribute on win rate, with 95% intervals and raw differences">
+      <figcaption>Regression of win rate on all attributes, 83 candies. Lines are 95% bootstrap intervals. In brackets: candies with the attribute. Cookie/wafer covers crisped rice, wafer or a cookie component, as defined in the data. Sugar and price compare the lowest with the highest percentile.</figcaption>
+    </figure>
+    <div>
+      <ul>
+        <li><b>Chocolate: +21 points</b> (95% interval +13 to +31), positive in every one of the 10,000 resamples.</li>
+        <li><b>Fruity +11, peanut/almond +11:</b> clear, but half the size. Fruity is measured against the few candies that are neither fruity nor chocolate. Head to head, chocolate beats fruity by 10 points (+2 to +18).</li>
+        <li><b>Cookie/wafer +9:</b> probably positive (94% of resamples), but with 7 products the interval runs from −3 to +23.</li>
+        <li><b>Sweeter is slightly better</b> (+10 from the least to the most sugary). <b>Hard candy</b> tends to score lower (−6, borderline).</li>
+        <li><b>No measurable effect:</b> bar or multi-piece format, caramel, nougat.</li>
+        <li><b>Price has no positive effect.</b> Pricier candies look better liked (raw +17) because they tend to be chocolate. All else equal the estimate is −7 (−18 to +5).</li>
+      </ul>
+      <div class="box"><p><b>Why the raw differences mislead.</b> The hollow markers compare simple averages with and without an attribute. Fruity looks harmful (−12) only because fruity candies are almost never chocolate. Bars look 14 points better only because nearly all bars are chocolate.</p></div>
+    </div>
+  </div>
+
+  <footer><span>Data Science Case Study: Expanding our candy brand - Donát Hordós</span><span>Data: FiveThirtyEight, candy-power-ranking (CC BY 4.0) - 3 / 5</span></footer>
+</section>
+
+<section class="page">
+  <div class="kicker">Results 2 of 3: How far the model can be trusted</div>
+  <h1>The ranking of drivers is stable, but attributes explain only about a third of popularity</h1>
+
+  <div class="grid two">
+    <figure>
+      <img src="../outputs/figures/validation.png" alt="Out-of-sample R squared of five models">
+      <figcaption>Accuracy on candies held out of the fit: 10-fold cross-validation, repeated 20 times.</figcaption>
+    </figure>
+    <figure>
+      <img src="../outputs/figures/robustness.png" alt="Main effects under alternative modelling choices">
+      <figcaption>Each grey dot is the same effect under an alternative choice: coins kept in, Reese's products removed, yes/no attributes only, log-odds as target, chocolate products only, each candy left out in turn.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid four">
+    <div class="box"><h2>Useful for direction only</h2><p>On candies it has not seen, the model explains 34% of win-rate differences (55% in-sample), with a typical error of 12 points. Brand, recipe and marketing are not in the data and account for the rest.</p></div>
+    <div class="box"><h2>A simple model is enough</h2><p>Chocolate alone predicts as well as all 11 attributes (0.37 against 0.34). Ridge and interaction models do not improve on either. The other attributes add detail but do not change the picture.</p></div>
+    <div class="box"><h2>One fragile result</h2><p>Chocolate stays between +18 and +24 under every alternative. The peanut effect drops from +11 to +4 without the four Reese's products. It is partly a brand effect, so peanut is a variant to test.</p></div>
+    <div class="box"><h2>Assumption checks</h2><p>Residuals are compatible with a normal distribution (Shapiro-Wilk p = 0.50) and show no sign of unequal variance (Breusch-Pagan p = 0.16). Largest VIF 3.6. The classical t-tests agree with the bootstrap on the main effects.</p></div>
+  </div>
+
+  <footer><span>Data Science Case Study: Expanding our candy brand - Donát Hordós</span><span>Data: FiveThirtyEight, candy-power-ranking (CC BY 4.0) - 4 / 5</span></footer>
+</section>
+
+<section class="page">
+  <div class="kicker">Results 3 of 3: From drivers to a product</div>
+  <h1>The reliable drivers point to a chocolate bar with a cookie/wafer core</h1>
+
+  <div class="grid versus">
+    <figure>
+      <img src="../outputs/figures/families.png" alt="Win rate of every candy by product type">
+      <figcaption>Every candy by product type, defined from the attribute columns. The black mark is the type average. Blue: contains chocolate.</figcaption>
+    </figure>
+    <div>
+      <table>
+        <tr><th>Product idea</th><th class="value">Expected</th><th class="value">95% interval</th><th>Real products with the same attributes</th></tr>
+        <tr><td>Fruity multi-piece candy</td><td class="value">45%</td><td class="value">40 to 50</td><td>19 products, average 47%</td></tr>
+        <tr><td>Plain chocolate bar</td><td class="value">56%</td><td class="value">48 to 64</td><td>4 products, average 53%</td></tr>
+        <tr class="pick"><td>Chocolate cookie/wafer bar</td><td class="value">65%</td><td class="value">53 to 76</td><td>Kit Kat, Nestle Crunch, Hershey's Krackel: average 69%</td></tr>
+        <tr><td>... with peanut</td><td class="value">76%</td><td class="value">62 to 92</td><td>none, an extrapolation</td></tr>
+        <tr><td>Chocolate peanut-butter cup</td><td class="value">65%</td><td class="value">53 to 74</td><td>3 Reese's products, average 80%</td></tr>
+      </table>
+      <ul>
+        <li><b>Second ingredient:</b> a cookie/wafer core and peanut both lift chocolate to about 65%, and the model cannot separate them. Cookie/wafer is the core because its effect holds in every check (+7 to +14), while peanut drops to +4 without Reese's.</li>
+        <li><b>Raw data:</b> the 7 chocolate cookie/wafer products average 66%, other chocolate 54%, fruity candy that is not hard 46%.</li>
+        <li><b>Caveat:</b> every cookie/wafer product in the data contains chocolate, so the data cannot speak for a cookie without it.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="grid boxes">
+    <div class="box"><h2>Stacking is not guaranteed</h2><p>Peanut on top of the cookie/wafer bar is an extrapolation. The one product that combines wafer and peanut, Snickers Crisper, won only 60% of its match-ups, 17 points below the original Snickers.</p></div>
+    <div class="box"><h2>Room for a value-priced bar</h2><p>Branded cookie/wafer bars are the most expensive type (median price percentile 0.85, against 0.47 for all candies), while price shows no positive effect on popularity. A cheaper store-brand bar should not lose appeal because of its price.</p></div>
+    <div class="box"><h2>Next steps</h2><p>Consumer test of two or three prototypes with our shoppers (cookie/wafer bar, peanut-butter variant, a non-chocolate benchmark). Check margin, sourcing and overlap with the current range. Repeat the analysis on our own sales data.</p></div>
+  </div>
+
+  <footer><span>Data Science Case Study: Expanding our candy brand - Donát Hordós</span><span>Data: FiveThirtyEight, candy-power-ranking (CC BY 4.0) - 5 / 5</span></footer>
+</section>
+
+</body>
+</html>

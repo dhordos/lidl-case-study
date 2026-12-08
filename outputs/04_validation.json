@@ -1,0 +1,173 @@
+{
+  "models": {
+    "average_only": {
+      "label": "No attributes (average only)",
+      "n_terms": 0,
+      "r2_out_of_sample": -0.0249005738,
+      "rmse": 14.8407675499
+    },
+    "chocolate_only": {
+      "label": "Chocolate only",
+      "n_terms": 1,
+      "r2_out_of_sample": 0.3671424454,
+      "rmse": 11.6618059829
+    },
+    "all_attributes": {
+      "label": "All 11 attributes (final model)",
+      "n_terms": 11,
+      "r2_out_of_sample": 0.3367472615,
+      "rmse": 11.9354213631
+    },
+    "ridge": {
+      "label": "All 11 attributes, ridge",
+      "n_terms": 11,
+      "r2_out_of_sample": 0.3123304299,
+      "rmse": 12.151898562
+    },
+    "interactions_ridge": {
+      "label": "All attributes + pairwise interactions, ridge",
+      "n_terms": 49,
+      "r2_out_of_sample": 0.2959561236,
+      "rmse": 12.2973002632
+    }
+  },
+  "robustness": {
+    "chocolate": {
+      "main": 21.214083194,
+      "with_coins": 19.7480669773,
+      "without_reeses": 17.9525167664,
+      "binary_only": 20.7838416704,
+      "logit_target": 21.6351424521,
+      "chocolate_products_only": null,
+      "leave_one_out_min": 18.780283142,
+      "leave_one_out_max": 23.6515771553,
+      "lowest": 17.9525167664,
+      "highest": 23.6515771553
+    },
+    "fruity": {
+      "main": 11.0080135754,
+      "with_coins": 9.4223220665,
+      "without_reeses": 11.4804911751,
+      "binary_only": 11.3187603325,
+      "logit_target": 10.9051169504,
+      "chocolate_products_only": null,
+      "leave_one_out_min": 9.0955655934,
+      "leave_one_out_max": 12.9210778003,
+      "lowest": 9.0955655934,
+      "highest": 12.9210778003
+    },
+    "caramel": {
+      "main": 2.7927687366,
+      "with_coins": 2.2244813649,
+      "without_reeses": 4.5500177744,
+      "binary_only": 3.7865036177,
+      "logit_target": 2.7672583976,
+      "chocolate_products_only": 5.3816037104,
+      "leave_one_out_min": 1.0728865904,
+      "leave_one_out_max": 5.0618731615,
+      "lowest": 1.0728865904,
+      "highest": 5.3816037104
+    },
+    "peanutyalmondy": {
+      "main": 10.6963697399,
+      "with_coins": 10.0706884666,
+      "without_reeses": 4.2623065533,
+      "binary_only": 10.4836301078,
+      "logit_target": 11.2759832958,
+      "chocolate_products_only": 10.9804720285,
+      "leave_one_out_min": 9.0092052138,
+      "leave_one_out_max": 13.8097161614,
+      "lowest": 4.2623065533,
+      "highest": 13.8097161614
+    },
+    "nougat": {
+      "main": 0.4134014027,
+      "with_coins": 0.8043306028,
+      "without_reeses": 0.0790521314,
+      "binary_only": 2.3604288809,
+      "logit_target": 0.6253297854,
+      "chocolate_products_only": 0.9421077974,
+      "leave_one_out_min": -1.8105603487,
+      "leave_one_out_max": 4.481833363,
+      "lowest": -1.8105603487,
+      "highest": 4.481833363
+    },
+    "crispedricewafer": {
+      "main": 8.8845579541,
+      "with_coins": 8.9189698098,
+      "without_reeses": 7.9831807954,
+      "binary_only": 8.9509654465,
+      "logit_target": 9.57898551,
+      "chocolate_products_only": 8.3742155535,
+      "leave_one_out_min": 6.5128953476,
+      "leave_one_out_max": 13.8099978441,
+      "lowest": 6.5128953476,
+      "highest": 13.8099978441
+    },
+    "hard": {
+      "main": -5.8636022793,
+      "with_coins": -6.1653265022,
+      "without_reeses": -4.6987088004,
+      "binary_only": -4.5834781712,
+      "logit_target": -5.8351130783,
+      "chocolate_products_only": null,
+      "leave_one_out_min": -7.3015339939,
+      "leave_one_out_max": -4.8209905339,
+      "lowest": -7.3015339939,
+      "highest": -4.5834781712
+    },
+    "bar": {
+      "main": 1.6926975169,
+      "with_coins": 0.4415400942,
+      "without_reeses": 10.1289357553,
+      "binary_only": -0.1505785512,
+      "logit_target": 0.7024099249,
+      "chocolate_products_only": -6.2339150995,
+      "leave_one_out_min": -1.6530691523,
+      "leave_one_out_max": 3.8723880561,
+      "lowest": -6.2339150995,
+      "highest": 10.1289357553
+    },
+    "pluribus": {
+      "main": 0.2011238688,
+      "with_coins": -0.8544995421,
+      "without_reeses": 4.2215195687,
+      "binary_only": 0.514195653,
+      "logit_target": -0.4894754009,
+      "chocolate_products_only": -6.7856939522,
+      "leave_one_out_min": -0.9370535573,
+      "leave_one_out_max": 1.5069775358,
+      "lowest": -6.7856939522,
+      "highest": 4.2215195687
+    },
+    "sugarpercent": {
+      "main": 10.1609256072,
+      "with_coins": 9.0867628615,
+      "without_reeses": 9.6841770793,
+      "binary_only": null,
+      "logit_target": 10.4289615638,
+      "chocolate_products_only": 7.0215679711,
+      "leave_one_out_min": 8.2994749968,
+      "leave_one_out_max": 11.6238499634,
+      "lowest": 7.0215679711,
+      "highest": 11.6238499634
+    },
+    "pricepercent": {
+      "main": -7.2808321692,
+      "with_coins": -5.9283614255,
+      "without_reeses": -6.9629822172,
+      "binary_only": null,
+      "logit_target": -7.7690490354,
+      "chocolate_products_only": 1.8101578204,
+      "leave_one_out_min": -9.5440057764,
+      "leave_one_out_max": -3.6813346361,
+      "lowest": -9.5440057764,
+      "highest": 1.8101578204
+    }
+  },
+  "diagnostics": {
+    "residual_normality_p": 0.5002803660955673,
+    "heteroskedasticity_p": 0.1618665519166673,
+    "max_vif": 3.6455167252519485
+  }
+}

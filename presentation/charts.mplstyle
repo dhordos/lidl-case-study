@@ -1,0 +1,23 @@
+font.family: sans-serif
+font.sans-serif: Segoe UI, Helvetica Neue, Arial, DejaVu Sans
+font.size: 10.5
+text.color: 191919
+axes.edgecolor: c2c2c2
+axes.labelcolor: 666666
+axes.labelsize: 10
+axes.spines.top: False
+axes.spines.right: False
+axes.spines.left: False
+axes.grid: True
+axes.grid.axis: x
+axes.axisbelow: True
+grid.color: e7e7e7
+grid.linewidth: 0.8
+xtick.color: 666666
+xtick.labelsize: 9.5
+xtick.major.size: 0
+ytick.color: 191919
+ytick.major.size: 0
+legend.frameon: False
+legend.fontsize: 9.5
+savefig.dpi: 200

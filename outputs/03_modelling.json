@@ -1,0 +1,128 @@
+{
+  "coefficients": {
+    "intercept": 32.016684258950555,
+    "chocolate": 21.21408319399678,
+    "fruity": 11.00801357535387,
+    "caramel": 2.7927687365955,
+    "peanutyalmondy": 10.696369739867977,
+    "nougat": 0.4134014026994431,
+    "crispedricewafer": 8.88455795411026,
+    "hard": -5.863602279293165,
+    "bar": 1.6926975169345475,
+    "pluribus": 0.2011238688487389,
+    "sugarpercent": 10.160925607199237,
+    "pricepercent": -7.28083216921098
+  },
+  "fit": {
+    "r2": 0.5455116138315604,
+    "r2_adj": 0.47509792019983044,
+    "n_bootstrap": 10000
+  },
+  "effects": {
+    "chocolate": {
+      "n_products": 37,
+      "raw_difference": 18.6508610358,
+      "effect": 21.214083194,
+      "ci_low": 13.31368984,
+      "ci_high": 30.5520601002,
+      "share_positive": 1.0,
+      "p_value": 2.2358e-06
+    },
+    "fruity": {
+      "n_products": 38,
+      "raw_difference": -11.9246398901,
+      "effect": 11.0080135754,
+      "ci_low": 3.5044948575,
+      "ci_high": 19.4562387521,
+      "share_positive": 0.9973,
+      "p_value": 0.0085283238
+    },
+    "caramel": {
+      "n_products": 14,
+      "raw_difference": 8.1340001056,
+      "effect": 2.7927687366,
+      "ci_low": -5.4672498753,
+      "ci_high": 11.2028461323,
+      "share_positive": 0.7388,
+      "p_value": 0.4513999275
+    },
+    "peanutyalmondy": {
+      "n_products": 14,
+      "raw_difference": 15.7726814524,
+      "effect": 10.6963697399,
+      "ci_low": 2.1587760069,
+      "ci_high": 20.8083602573,
+      "share_positive": 0.9924,
+      "p_value": 0.0045294028
+    },
+    "nougat": {
+      "n_products": 7,
+      "raw_difference": 10.3389297312,
+      "effect": 0.4134014027,
+      "ci_low": -12.5381523794,
+      "ci_high": 13.3748217426,
+      "share_positive": 0.5496,
+      "p_value": 0.9425223116
+    },
+    "crispedricewafer": {
+      "n_products": 7,
+      "raw_difference": 17.0208366184,
+      "effect": 8.8845579541,
+      "ci_low": -2.7107941827,
+      "ci_high": 23.025850931,
+      "share_positive": 0.9423,
+      "p_value": 0.0955931586
+    },
+    "hard": {
+      "n_products": 15,
+      "raw_difference": -12.2985565235,
+      "effect": -5.8636022793,
+      "ci_low": -11.6663356986,
+      "ci_high": -0.1928496866,
+      "share_positive": 0.0212,
+      "p_value": 0.0950824799
+    },
+    "bar": {
+      "n_products": 21,
+      "raw_difference": 14.3382566836,
+      "effect": 1.6926975169,
+      "ci_low": -9.6296409876,
+      "ci_high": 12.7026107719,
+      "share_positive": 0.597,
+      "p_value": 0.7434249927
+    },
+    "pluribus": {
+      "n_products": 44,
+      "raw_difference": -8.0065775664,
+      "effect": 0.2011238688,
+      "ci_low": -5.7086348549,
+      "ci_high": 6.672329065,
+      "share_positive": 0.5674,
+      "p_value": 0.9499126382
+    },
+    "sugarpercent": {
+      "n_products": 83,
+      "raw_difference": 11.075609517,
+      "effect": 10.1609256072,
+      "ci_low": 0.722085357,
+      "ci_high": 19.2266231115,
+      "share_positive": 0.9803,
+      "p_value": 0.0350285488
+    },
+    "pricepercent": {
+      "n_products": 83,
+      "raw_difference": 17.1868147296,
+      "effect": -7.2808321692,
+      "ci_low": -18.1152093435,
+      "ci_high": 5.2967346482,
+      "share_positive": 0.1147,
+      "p_value": 0.196339739
+    }
+  },
+  "chocolate_minus_fruity": {
+    "estimate": 10.206069618642912,
+    "ci_low": 2.170641926332162,
+    "ci_high": 18.344535529738383,
+    "share_positive": 0.9937
+  }
+}

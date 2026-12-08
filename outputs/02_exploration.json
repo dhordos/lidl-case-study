@@ -1,0 +1,58 @@
+{
+  "families": {
+    "peanut_almond": {
+      "n": 11,
+      "mean": 69.3196584545,
+      "median": 71.46505,
+      "median_price_percentile": 0.65100002,
+      "best_product": "Reese's Peanut Butter cup",
+      "best_rank": 1
+    },
+    "cookie_wafer": {
+      "n": 7,
+      "mean": 66.170252,
+      "median": 66.47068,
+      "median_price_percentile": 0.84799999,
+      "best_product": "Twix",
+      "best_rank": 3
+    },
+    "other_chocolate": {
+      "n": 19,
+      "mean": 54.1257147895,
+      "median": 55.375454,
+      "median_price_percentile": 0.51099998,
+      "best_product": "Milky Way",
+      "best_rank": 7
+    },
+    "fruity_soft": {
+      "n": 25,
+      "mean": 45.62093784,
+      "median": 45.466282,
+      "median_price_percentile": 0.31299999,
+      "best_product": "Starburst",
+      "best_rank": 13
+    },
+    "hard_candy": {
+      "n": 14,
+      "mean": 39.9037197143,
+      "median": 39.3230305,
+      "median_price_percentile": 0.273,
+      "best_product": "Nerds",
+      "best_rank": 30
+    },
+    "other": {
+      "n": 7,
+      "mean": 35.0393175714,
+      "median": 34.158958,
+      "median_price_percentile": 0.465,
+      "best_product": "Payday",
+      "best_rank": 47
+    }
+  },
+  "model_free": {
+    "chocolate_in_top20": 18,
+    "fruity_in_top20": 2,
+    "best_non_chocolate_product": "Starburst",
+    "best_non_chocolate_rank": 13
+  }
+}
